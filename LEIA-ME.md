@@ -31,7 +31,7 @@ Enquanto a foto não existir, aparece uma arte colorida no lugar, sem ícone que
 | Arquivo | Uso | Formato sugerido |
 |---|---|---|
 | `hero.jpg` | Fundo do topo (piscina natural, lancha ou drone) | 1920×1080, até 350 KB |
-| `logo.png` | Logo redondo no menu | 200×200, fundo transparente |
+| `logo.webp` | Logo redondo no menu e no rodapé | 200×200, fundo transparente (já colocado) |
 | `gabriel.jpg` | Foto do Gabriel | vertical 4:5, 800×1000 |
 | `volta-a-ilha.jpg`, `boipeba.jpg`, `quadriciclo.jpg`, `bike-eletrica.jpg`, `por-do-sol.jpg` | Cards dos passeios | 1200×750 |
 | `galeria-1.jpg` … `galeria-6.jpg` | Galeria | 1000×1000 (a 1ª pode ser maior) |

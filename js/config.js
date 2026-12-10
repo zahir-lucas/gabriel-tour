@@ -138,15 +138,18 @@ window.DEPOIMENTOS = [
 ];
 
 /* ---------------------------------------------------------------------
-   GALERIA — coloque as fotos originais em /img com estes nomes.
+   GALERIA — vídeos curtos na vertical, estilo Reels.
+   - video: arquivo em /video (vertical 9:16, mudo, em loop)
+   - foto:  capa em /img (um quadro do vídeo; aparece enquanto carrega)
+   Sem a capa, aparece uma arte colorida no lugar.
    --------------------------------------------------------------------- */
 window.GALERIA = [
-  { foto: 'img/galeria-1.jpg', alt: 'Piscina natural de água transparente vista de cima', legenda: 'Piscinas naturais', tema: 'turquesa', grande: true },
-  { foto: 'img/galeria-2.jpg', alt: 'Grupo sorrindo a bordo da lancha', legenda: 'Grupo na lancha', tema: 'mar' },
-  { foto: 'img/galeria-3.jpg', alt: 'Pôr do sol sobre o mar de Morro de São Paulo', legenda: 'Pôr do sol', tema: 'sol' },
-  { foto: 'img/galeria-4.jpg', alt: 'Quadriciclos na trilha de areia', legenda: 'Quadriciclo', tema: 'areia' },
-  { foto: 'img/galeria-5.jpg', alt: 'Portal de bambu de Morro de São Paulo', legenda: 'Portal de Morro', tema: 'verde' },
-  { foto: 'img/galeria-6.jpg', alt: 'Gabriel com clientes na praia', legenda: 'Com o Gabriel', tema: 'mar' }
+  { video: 'video/galeria-1.mp4', foto: 'img/galeria-1.jpg', alt: 'Pessoas caminhando na água rasa e transparente das piscinas naturais', legenda: 'Piscinas naturais', tema: 'turquesa' },
+  { video: 'video/galeria-2.mp4', foto: 'img/galeria-2.jpg', alt: 'Turistas na proa da lancha parada nas piscinas naturais', legenda: 'Grupo na lancha', tema: 'mar' },
+  { video: 'video/galeria-3.mp4', foto: 'img/galeria-3.jpg', alt: 'Vista de drone do pôr do sol sobre a vila e a falésia de Morro de São Paulo', legenda: 'Pôr do sol', tema: 'sol' },
+  { video: 'video/galeria-4.mp4', foto: 'img/galeria-4.jpg', alt: 'Quadriciclos atravessando uma estrada alagada entre a vegetação', legenda: 'Quadriciclo', tema: 'areia' },
+  { video: 'video/galeria-5.mp4', foto: 'img/galeria-5.jpg', alt: 'Lancha navegando no mar azul com o grupo a bordo', legenda: 'Portal de Morro', tema: 'verde' },
+  { video: 'video/galeria-6.mp4', foto: 'img/galeria-6.jpg', alt: 'Gabriel dançando na lancha com clientes a bordo', legenda: 'Com o Gabriel', tema: 'mar' }
 ];
 
 /* ---------------------------------------------------------------------

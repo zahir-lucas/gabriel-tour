@@ -131,8 +131,33 @@
     el.innerHTML = (window.GALERIA || []).map(function (g, i) {
       return '<figure class="galeria__item reveal' + (g.grande ? ' galeria__item--grande' : '') + '" data-media data-tema="' + esc(g.tema) + '" data-label="' + esc(g.legenda) + '" style="--i:' + i + '">' +
         '<img src="' + esc(g.foto) + '" alt="' + esc(g.alt) + '" loading="lazy" decoding="async">' +
+        (g.video ? '<video class="galeria__video" src="' + esc(g.video) + '" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' : '') +
         '<figcaption>' + esc(g.legenda) + '</figcaption></figure>';
     }).join('');
+  }
+
+  /* ---------- Vídeos da galeria: tocam só enquanto aparecem na tela ---------- */
+  function videosGaleria() {
+    var videos = document.querySelectorAll('.galeria__video');
+    if (!videos.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var naTela = new Set();
+    function tocar(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    videos.forEach(function (v) {
+      v.muted = true;
+      v.addEventListener('playing', function () { v.classList.add('tocando'); });
+    });
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { naTela.add(e.target); tocar(e.target); }
+        else { naTela.delete(e.target); e.target.pause(); }
+      });
+    }, { threshold: 0.25 });
+    videos.forEach(function (v) { observador.observe(v); });
+    // Economia de bateria/dados: se o autoplay for bloqueado, toca no primeiro toque na tela
+    ['touchend', 'click'].forEach(function (evento) {
+      document.addEventListener(evento, function () { naTela.forEach(tocar); }, { once: true, passive: true });
+    });
   }
 
   /* ---------- Depoimentos ---------- */
@@ -201,6 +226,7 @@
   ligarBotoesWhatsApp();
   prepararMidia();
   videoTopo();
+  videosGaleria();
   header();
   flutuante();
   revelar();

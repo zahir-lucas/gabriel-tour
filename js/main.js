@@ -72,9 +72,18 @@
     var video = document.querySelector('.hero__video');
     if (!video) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.pause(); return; }
+    video.muted = true; // o iPhone só deixa tocar sozinho se o vídeo estiver mudo
     video.addEventListener('playing', function () { video.classList.add('tocando'); });
-    var tentativa = video.play();
-    if (tentativa && tentativa.catch) tentativa.catch(function () { /* autoplay bloqueado: fica a foto de capa */ });
+    function tocar() {
+      var tentativa = video.play();
+      if (tentativa && tentativa.catch) tentativa.catch(function () { /* bloqueado: fica a foto de capa */ });
+    }
+    tocar();
+    // Modo de economia de bateria (iPhone) e economia de dados (Android) bloqueiam o autoplay.
+    // Nesses casos, o vídeo começa no primeiro toque da pessoa na tela.
+    ['touchend', 'click'].forEach(function (evento) {
+      document.addEventListener(evento, function () { if (video.paused) tocar(); }, { once: true, passive: true });
+    });
   }
 
   /* ---------- Cards de passeios ---------- */

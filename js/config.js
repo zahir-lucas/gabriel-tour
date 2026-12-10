@@ -10,9 +10,9 @@
    ===================================================================== */
 
 window.SITE = {
-  // WhatsApp do Gabriel: DDI (55) + DDD (71) + número, só dígitos.
+  // WhatsApp do Gabriel: DDI (55) + DDD (75) + número, só dígitos.
   // Todos os botões da página usam este número.
-  whatsapp: '557197176718',
+  whatsapp: '557592490496',
 
   instagram: 'gabriel.touroficial',
 

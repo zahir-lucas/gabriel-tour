@@ -10,10 +10,9 @@
    ===================================================================== */
 
 window.SITE = {
-  // [CONFIRMAR] DDI + DDD + número, só dígitos. Ex.: '5575999999999'
-  // Enquanto estiver vazio, os botões abrem o WhatsApp sem número
-  // (a pessoa escolhe o contato) e um aviso aparece no console.
-  whatsapp: '',
+  // WhatsApp do Gabriel: DDI (55) + DDD (71) + número, só dígitos.
+  // Todos os botões da página usam este número.
+  whatsapp: '557197176718',
 
   instagram: 'gabriel.touroficial',
 
@@ -24,9 +23,10 @@ window.SITE = {
   mensagemGeral:
     'Olá, Gabriel! Vim pelo site e quero reservar um passeio em Morro de São Paulo. Pode me passar as opções e valores?',
 
-  // {passeio} é trocado pelo nome do passeio do botão clicado.
+  // {passeio} é trocado pelo nome do card clicado (ex.: Quadriciclo pelas praias).
+  // Os asteriscos deixam o nome em negrito no WhatsApp.
   mensagemPasseio:
-    'Olá, Gabriel! Gostaria de saber mais sobre o passeio {passeio}. Poderia me informar a disponibilidade, valores e condições de reserva?',
+    'Olá, Gabriel! Gostaria de saber mais sobre o passeio *{passeio}*. Poderia me informar a disponibilidade, valores e condições de reserva?',
 
   mensagemGrupo:
     'Olá, Gabriel! Quero montar um passeio para o meu grupo. Somos __ pessoas. Pode me ajudar?',
